@@ -52,6 +52,12 @@ if args.split:
         assert sm['id'] != manifest['id'] and sm['id'] not in manifest.get('dependencies', [])
         print('OK Split', sm['version'], 'identidades distintas, sem dependência obrigatória')
 if args.loader:
+    graphics = args.loader/'csharp/BunnyLoader/Microsoft/Xna/Framework/Graphics'
+    assert 'namespace Microsoft.Xna.Framework.Graphics;' in (graphics/'Color.cs').read_text()
+    assert 'struct Texture2D' in (graphics/'Texture2D.cs').read_text()
+    for name, text in cs.items():
+        if re.search(r'\b(Color|Texture2D|SpriteEffects)\b', text):
+            assert 'using Microsoft.Xna.Framework.Graphics;' in text, name
     t = args.loader/'csharp/BunnyLoader/Terraria'
     ml = t/'ModLoader'
     def types(args):
@@ -80,3 +86,15 @@ if args.loader:
     for c in set(re.findall(r'Condition\.(\w+)', cs['Wands.cs'])):
         assert 'Condition '+c+' =' in cond
     print('OK', count, 'assinaturas de métodos e condições de progressão conferidas no código oficial')
+
+# Compare the actual imports with the source. A stale delivery must not pass.
+name = manifest['id'] + '-' + manifest['version']
+packages = [root/'entregas'/(name + ext) for ext in ('.bl', '.zip')]
+assert packages[0].read_bytes() == packages[1].read_bytes()
+with zipfile.ZipFile(packages[0]) as release:
+    assert release.testzip() is None
+    expected = {p.relative_to(mod).as_posix() for p in mod.rglob('*') if p.is_file()}
+    assert 'manifest.json' in expected and sorted(release.namelist()) == sorted(expected)
+    for path in expected:
+        assert release.read(path) == (mod/path).read_bytes(), path
+    print('OK pacotes .bl e .zip idênticos,', len(expected), 'arquivos iguais aos de mod/')

@@ -9,7 +9,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Microsoft.Xna.Framework
+namespace Microsoft.Xna.Framework.Graphics
 {
     public readonly struct Color(int r,int g,int b) {
         public byte R => (byte)r;
@@ -21,7 +21,7 @@ namespace Microsoft.Xna.Framework
 }
 namespace Microsoft.Xna.Framework.Graphics
 {
-    public class Texture2D { public int Width=16,Height=16; }
+    public readonly struct Texture2D { public int Width => 16; public int Height => 16; }
     public enum SpriteEffects { None }
 }
 namespace Terraria.Audio
