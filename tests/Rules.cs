@@ -15,20 +15,21 @@ Player hero=Main.LocalPlayer;
 var book=new Atlas();
 var config=Preferencias.Current;
 Assert(config.Qualidade==Perfil.Equilibrado,"default");
-foreach(var p in new[]{Perfil.Cinematico,Perfil.Leve,Perfil.Equilibrado}) {
-    book.UseItem(hero); Assert(config.Qualidade==p,"profile cycle");
-}
+var system=ModContent.GetInstance<AtlasSystem>();
 book.UseItem(new Player{whoAmI=1});
-Assert(config.Qualidade==Perfil.Equilibrado,"remote use");
-void Chapter(string name) => Assert(Atlas.Read().Title.Contains(name),name);
+Assert(!system.Reading && config.Qualidade==Perfil.Equilibrado,"remote use");
+book.UseItem(hero);
+Assert(system.Reading && config.Qualidade==Perfil.Equilibrado,"open book without changing profile");
+system.Close();
+void Chapter(string name) => Assert(Atlas.Read(Atlas.Index()).Title.Contains(name),name);
 Chapter("Broto");NPC.downedBoss1=true; Chapter("Ferrão"); NPC.downedBoss2=true;Chapter("Meteorito");
 NPC.downedQueenBee=true; Chapter("Colmeia");NPC.downedBoss3=true; Chapter("Lua Cativa");
 Main.hardMode=true;Chapter("Maré");NPC.downedMechBossAny=true;Chapter("Meridiano");
 NPC.downedMechBoss1=NPC.downedMechBoss2=NPC.downedMechBoss3=true;
-Assert(Atlas.Read().Next.Contains("bulbo"),"all mechs");
-NPC.downedPlantBoss=true;Chapter("Sol");NPC.downedGolemBoss=true;Chapter("marciana");
+Chapter("Bulbos");
+NPC.downedPlantBoss=true;Chapter("Sol");NPC.downedGolemBoss=true;Chapter("Cultista");
 NPC.downedAncientCultist=true;Chapter("Coroa");NPC.downedMoonlord=true;Chapter("Oitava");
-Console.WriteLine("OK Atlas, 12 estados de progresso e 3 perfis");
+Console.WriteLine("OK abertura do Atlas e 12 estados de progresso");
 
 var tune=new ManaTuning();
 int known=0;
@@ -73,12 +74,14 @@ float last=0;
 foreach(Wand w in wands){
     w.Item.ModItem=w;
     w.SetStaticDefaults();w.SetDefaults();w.AddRecipes();
-    float single=60f*w.Item.damage/w.Item.useTime;
+    // Sustained potential on a stationary target includes the three timed pulses.
+    float single=60f*w.Item.damage/w.Item.useTime*(w is ArcaneAscension.Void?3:1);
     Assert(single>last && w.Item.mana>=4 && w.School==Schools.Visual(w.Item),"staff");
     last=single;
 }
-book.AddRecipes();new DewLens().AddRecipes();new Pendulum().AddRecipes();
-Assert(Recipe.All.Count==11 && Recipe.All.All(r=>r.Station>=0&&r.Ingredients.Count>0&&r.Ingredients.Values.All(n=>n>0)),"recipes");
+new DewLens().AddRecipes();new Pendulum().AddRecipes();
+new RainLoom().AddRecipes();new DawnLoom().AddRecipes();new ZenithLoom().AddRecipes();book.AddRecipes();
+Assert(Recipe.All.Count==14 && Recipe.All.All(r=>r.Station>=0&&r.Ingredients.Count>0&&r.Ingredients.Values.All(n=>n>0)),"recipes");
 Assert(Recipe.All[7].Gate==Condition.DownedMoonLord,"post moon");
 var state=hero.GetModPlayer<AstrolabePlayer>();
 new DewLens().UpdateAccessory(hero,false);new Pendulum().UpdateAccessory(hero,false);
@@ -96,29 +99,11 @@ var boost=StatModifier.Default;
 state.ModifyWeaponDamage(wand,ref boost);Assert(Math.Abs(boost.ApplyTo(1)-1.06f)<.0001f,"charge limit");
 for(int j=0;j<136;j++)state.PostUpdate();
 Assert(state.Charge==0,"expiry");
-Console.WriteLine("OK 11 receitas, 8 cajados, 2 acessórios e expiração");
+Console.WriteLine("OK 14 receitas, 8 cajados e 3 Teares, 2 acessórios e expiração");
 
 Sigil[] shots={new SproutStar(),new ThornStar(),new LuneStar(),new TideStar(),new MeridianStar(),new SunStar(),new VoidStar(),new OctaveStar()};
 var color=Color.White;
-foreach(var shot in shots){
-    shot.SetStaticDefaults();shot.SetDefaults();
-    Assert(shot.Projectile.localNPCHitCooldown==-1 && shot.Projectile.tileCollide,"hit gates");
-    shot.Projectile.velocity=new Vector2(8,0);
-    Main.npc[0]=new NPC{Center=new Vector2(0,140),active=true};
-    Collision.Visible=false;
-    for(int i=0;i<8;i++)shot.AI();
-    Assert(shot.Projectile.velocity.Y==0,"wall");
-    Collision.Visible=true;shot.AI();
-    bool curve=shot is LuneStar or TideStar or SunStar or VoidStar;
-    Assert((shot.Projectile.velocity.Y>0)==curve,"targeting");
-    int n=Main.Draws;Assert(!shot.PreDraw(hero,ref color)&&Main.Draws>n,"core always drawn");
-}
-var oct=shots[7];
-oct.Projectile.velocity=new Vector2(0,2);
-Assert(!oct.OnTileCollide(new Vector2(5,2)) && oct.Projectile.velocity==new Vector2(-5,2),"bounce");
-Assert(oct.OnTileCollide(new Vector2(-5,2)) && oct.Projectile.netUpdate,"one bounce");
-Console.WriteLine("OK 8 trajetórias, linha de visão, projéteis e reflexão única");
-
+Campaign.Run(system,hero,shots,book);
 foreach(var (mode,draws,dust,lights) in new[]{(Perfil.Leve,18,2,0),(Perfil.Equilibrado,64,10,4),(Perfil.Cinematico,128,22,9)}){
     config.Qualidade=mode;ArcFx.Reset(); Main.GameUpdateCount++;
     Lighting.Added=Dust.Count=SoundEngine.Sounds=Main.Draws=0;
@@ -151,4 +136,8 @@ Console.WriteLine("OK 750 solicitações de impacto, teto de luz e desenho, aces
 
 #if BUNNY_PORTABLE
 Console.WriteLine("OK StatModifier, TooltipLine, ConfigScope e ConfigSaveResult do checkout oficial");
+#endif
+
+#if BUNNY_PORTABLE
+if(Environment.GetEnvironmentVariable("ARCANE_PREVIEW") is string preview)Preview.Capture(preview);
 #endif

@@ -15,6 +15,8 @@
     <DefineConstants>$(DefineConstants);BUNNY_PORTABLE</DefineConstants>
   </PropertyGroup>
   <ItemGroup Condition="'$(BunnySource)' != ''">
+    <Compile Include="$(ApiRoot)/../UI/CalculatedStyle.cs;$(ApiRoot)/../UI/StyleDimension.cs;$(ApiRoot)/../UI/UIElement.cs;$(ApiRoot)/../UI/UIState.cs;$(ApiRoot)/../UI/UserInterface.cs;$(ApiRoot)/../UI/UIEvent.cs;$(ApiRoot)/../UI/GameInterfaceLayer.cs"/>
+    <Compile Include="$(ApiRoot)/IO/TagCompound.cs;$(ApiRoot)/IO/TagConvert.cs;$(ApiRoot)/IO/TagJson.cs"/>
     <Compile Include="$(ApiRoot)/StatModifier.cs"/>
     <Compile Include="$(ApiRoot)/TooltipLine.cs"/>
     <Compile Include="$(ApiRoot)/Config/ConfigScope.cs"/>

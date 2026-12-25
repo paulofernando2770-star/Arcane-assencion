@@ -16,7 +16,7 @@ public sealed class ArcaneWorld : ModSystem
 
 // All positions are world coordinates until the final draw. Decorative passes
 // can be rejected independently of AI, hit detection and the base sprite.
-internal static class ArcFx
+internal static partial class ArcFx
 {
     const string Root = "ArcaneAscension/";
     const float Tau = 6.2831853f;
@@ -30,7 +30,7 @@ internal static class ArcFx
     };
     static readonly int[] Points = { 3, 5, 4, 6, 3, 4 };
     static readonly float[] Spin = { -.034f, .051f, .022f, -.018f, -.049f, .038f };
-    static readonly Texture2D?[] Cache = new Texture2D?[20];
+    static readonly Texture2D?[] Cache = new Texture2D?[29];
     static Texture2D Tex(int index, string file) => Cache[index] ??= ModContent.Request<Texture2D>(Root + file).Value;
     static Texture2D Seal(int k) => Cache[k] ?? Tex(k, "Art/Seal" + k);
     static Texture2D Rune(int k) => Cache[6+k] ?? Tex(6+k, "Rune" + k);
@@ -158,27 +158,19 @@ internal static class ArcFx
         Begin();
         if (draw == 0 || !Visible(info.Center)) return;
         float progress = 1 - Math.Clamp((float)player.itemAnimation / Math.Max(1, (int)player.itemAnimationMax), 0, 1);
-        float rise = (float)Math.Sin(progress * Math.PI);
-        float a = (tick % 3600) * Spin[school] * player.direction;
-        float r = 23 + rise * 6;
         Vector2 center = info.Center;
-        Color col = Ink[school];
-        if (Level == 0) {
-            Add(info, Rune(school), center + new Vector2(0, -29), col * .86f, 0, .8f);
-            return;
+        // Put the cast accent beside the hand, never a permanent ring over the player.
+        if (progress < .48f && Level > 0) {
+            Vector2 palm = center + new Vector2(18 * player.direction, -7);
+            Add(info, Seal(school), palm, Ink[school] * (.56f - progress), Spin[school] * 12 * progress, .22f + progress * .28f);
         }
-        Add(info, Seal(school), center, col * (.42f + .24f * rise), a, r / 32);
-        if (Level == 2) Add(info, Halo, center, Core[school] * .46f, -a, (r + 6) / 30);
-        int marks = Level == 2 ? Points[school] : 2;
-        for (int i = 0; i < marks; i++) {
-            float b = i * Tau / marks - a;
-            Add(info, Rune(school), center + Orbit(b) * (r + 4), Core[school] * .78f, 0, .59f + rise * .21f);
-        }
-        if (player.whoAmI == Main.myPlayer) {
-            int charge = player.GetModPlayer<AstrolabePlayer>().Charge;
-            for (int i = 0; i < charge; i++)
-                Add(info, Shard(3), center + new Vector2((i - 1) * 9, -40), Core[3], 1.57f, .5f);
-        }
+        if (player.whoAmI != Main.myPlayer) return;
+        var g = player.GetModPlayer<Grimoire>();
+        int charge = player.GetModPlayer<AstrolabePlayer>().Charge;
+        for (int i = 0; i < charge; i++)
+            Add(info, Shard(3), center + new Vector2((i - 1) * 8, -39), Core[3], 1.57f, .5f);
+        if (g.First >= 0) for (int i = 0; i < g.Resonance; i++)
+            Add(info, Rune(g.First), center + new Vector2((i - 1) * 10, -29), Ink[g.First], 0, .55f);
     }
 
     static void Sprite(Texture2D tex, Vector2 at, Color color, float rotation, float scale)
@@ -200,34 +192,28 @@ internal static class ArcFx
         };
         return k == 1 ? new Vector2(0, v) : Orbit(angle + 1.5708f) * v;
     }
-    internal static void Comet(int k, int age, Vector2 origin, Vector2[] path, Vector2 pos, Vector2 velocity)
-    {
-        if (!Visible(pos) || age == 0) return;
-        Begin();
-        if (draw <= 0) return;
-        int level = Level;
-        float a = (float)Math.Atan2(velocity.Y, velocity.X);
-        if (level > 0 && age < 15)
-            Sprite(Seal(k), origin, Ink[k] * (.74f * (1f - age / 15f)), age * Spin[k], .27f + age * .04f);
-        int n = Math.Min(age, level == 0 ? 2 : level == 1 ? 5 : 10);
-        for (int i = 1; i <= n && draw > 0; i++) {
-            Vector2 v = path[(age - i) % path.Length];
-            float f = 1 - i / (n + 1f);
-            Sprite(Shard(k), v + Offset(k, i, age, a), Ink[k] * (.12f + .72f * f), a, .39f + .72f * f);
-            if (level == 2 && (k == 0 || k == 4) && i % 2 == 0)
-                Sprite(Shard(k), v - Offset(k, i, age, a), Core[k] * (.46f * f), a, .61f * f);
-        }
-        if (level > 0 && !Pref.ReduzirFlashes) Sprite(Glow, pos, Ink[k] * .54f, 0, 1.3f);
-        if (level == 2) Sprite(Rune(k), pos + Orbit(a + age * .19f) * 12, Core[k] * .8f, 0, .62f);
-    }
     internal static void Wake(int k, int age, Vector2 last, Vector2 older)
     {
         if (Level == 0 || !Visible(last)) return;
         Vector2 diff = last - older;
         if (diff.LengthSquared() < 1 || diff.LengthSquared() > 4096) return;
         Begin();
-        float a = (float)Math.Atan2(diff.Y, diff.X);
-        int n = Level == 2 ? 4 : 2;
+        if (draw <= 0) return;
+        float a = Flow.Angle(diff);
+        int frame = age / (Pref.ReduzirFlashes ? 4 : 2);
+        float light = Opacity * (Level == 2 ? .79f : .58f);
+        // An underlay follows the native projectile. No replacement of
+        // vanilla AI, collision or sprite, particularly on Split loadouts.
+        draw--;
+        switch (k) {
+            case 0: Frame(3,frame,last,a,.5f,.19f,light); break;
+            case 1: Frame(5,frame,last,a,.64f,.58f,light); break;
+            case 2: Frame(0,frame,last,a,.62f,.68f,light); break;
+            case 3: Ribbon(4,last-diff*1.8f,last,frame,.27f,light); break;
+            case 4: Frame(2,frame,last,a+MathF.PI,.44f,.46f,light); break;
+            case 5: Frame(7,frame,last,a,.56f,.53f,light); break;
+        }
+        int n = Level == 2 ? 3 : 1;
         for (int i = 1; i <= n && draw > 0; i++)
             Sprite(Shard(k), last - diff * (i * .6f) + Offset(k, i, age, a), Ink[k] * (.85f - .16f * i), a, 1 - .13f * i);
     }
@@ -263,7 +249,7 @@ public sealed class SpellWake : GlobalProjectile
         school = -1;
         age = 0;
         lastHit = -100;
-        if (Main.dedServ || !Preferencias.Current.EfeitosNasArmasOriginais ||
+        if (Main.dedServ ||
             projectile.owner != Main.myPlayer || !projectile.friendly || projectile.hostile ||
             !projectile.CountsAsClass(DamageClass.Magic) || !EntitySource_ItemUse.Is(source)) return;
         Item item = new EntitySource_ItemUse(source.Pointer).Item;
@@ -274,10 +260,10 @@ public sealed class SpellWake : GlobalProjectile
     bool Enabled => school >= 0 && Preferencias.Current.EfeitosNasArmasOriginais;
     public override void PostAI(Projectile projectile)
     {
-        if (!Enabled) return;
+        if (school < 0) return;
         older = last;
         last = projectile.Center;
-        if (++age % 3 == 1) ArcFx.Light(last, school);
+        if (++age % 3 == 1 && Enabled) ArcFx.Light(last, school);
     }
     public override bool PreDraw(Projectile projectile, Player player, ref Color lightColor)
     {
@@ -286,7 +272,10 @@ public sealed class SpellWake : GlobalProjectile
     }
     public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
     {
-        if (!Enabled || damageDone < 1 || age - lastHit < 6) return;
+        if (school < 0 || damageDone < 1) return;
+        if (ModContent.GetInstance<Regras>().AjustarArmasOriginais)
+            Main.LocalPlayer.GetModPlayer<Grimoire>().Strike(projectile, target, school, damageDone);
+        if (!Enabled || age - lastHit < 6) return;
         lastHit = age;
         ArcFx.Hit(projectile.Center, school, hit.Crit);
     }

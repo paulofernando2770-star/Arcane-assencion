@@ -4,7 +4,7 @@ import {writeFileSync} from "node:fs";
 const b32=n=>{const b=Buffer.alloc(4); b.writeUInt32BE(n); return b};
 const chunk=(key,data)=>{const b=Buffer.concat([Buffer.from(key),data]);return Buffer.concat([b32(data.length),b,b32(crc32(b))])};
 const tau=Math.PI*2;
-function sprite(name,w,h,paint) {
+export function sprite(name,w,h,paint) {
   const stride=w*4+1, pixels=Buffer.alloc(stride*h);
   function dot(x,y,c=0xffffffff){
     x=Math.round(x);y=Math.round(y);
@@ -141,3 +141,30 @@ sprite('Pendulum',32,32,({arc,gem,line})=>{
   gem(16,17,8,10,amethyst);line([16,10],[16,20],lemon);
   gem(16,20,4,5,jade);gem(16,7,4,4,metal);gem(16,28,3,3,metal);
 });
+
+// Carved tuning forks with a floating shuttle. The later tiers gain a
+// second orbit and a crown rather than being simple palette swaps.
+for (const [tier, name] of ["RainLoom","DawnLoom","ZenithLoom"].entries()) {
+  const stone = [jade,metal,amethyst][tier];
+  sprite(name,44,44,({line,path,dot,gem,arc})=>{
+    for(let j=-3;j<=3;j++)line([5+j,39],[23+j,21],[ink,bronze,lemon,gold,bronze,ink,ink][j+3]);
+    for(let i=8;i<20;i+=4)gem(i,40-i,3,3,stone);
+    gem(5,39,5,5,metal);gem(5,39,3,3,stone);
+    if(tier>0)for(let r=10;r<=12;r++)arc(29,14,r,-.3,tau-.9,[bronze,lemon,ink][r-10]);
+    for(const s of [1,-1]){
+      const f=([x,y])=>s===1?[x,y]:[43-y,43-x];
+      for(let j=-2;j<=2;j++)path([[21+j,23],[16+j,15],[21+j,5],[25+j,3]].map(f),[ink,bronze,gold,lemon,ink][j+2]);
+      let [x,y]=f([17,13]);
+      gem(x,y,4,4,stone);
+      if(tier===2){
+        for(let j=0;j<3;j++)path([[18+j,18],[10+j,10],[10+j,1]].map(f),[ink,gold,lemon][j]);
+        gem(...f([11,6]),3,4,jade);
+      }
+    }
+    gem(22,21,5,5,metal);
+    for(let i=0;i<4;i++)line([20+i,10-i],[33+i,23-i],i%2?stone[2]:stone[3]);
+    gem(29,14,5,8,stone);gem(29,14,2,4,metal);
+    gem(38,5,tier+2,tier+3,stone);
+    dot(29,12,white);dot(29,16,white);
+  });
+}

@@ -2,39 +2,39 @@
   "Items": {
     "Atlas": {
       "DisplayName": "Arcane Atlas",
-      "Tooltip": "Use to cycle visual presets. The field guide is in Portuguese."
+      "Tooltip": "Use from the hotbar to open the book, inspect recipes and bind seals."
     },
     "Sprout": {
       "DisplayName": "Skybud",
-      "Tooltip": "Accelerates for the first 20 ticks of flight."
+      "Tooltip": "Unfurls two sideways leaves after 12 ticks."
     },
     "Thorn": {
       "DisplayName": "Royal Thorn",
-      "Tooltip": "Pierces up to three targets in a straight line."
+      "Tooltip": "Extends a vine. Keep enemies between the root and the tip."
     },
     "Lune": {
       "DisplayName": "Captive Moon",
-      "Tooltip": "Turns sharply towards a visible enemy."
+      "Tooltip": "The crescent returns to you. Cross the target twice."
     },
     "Tide": {
       "DisplayName": "Astral Tide",
-      "Tooltip": "Accelerates as it turns. Leave room for the crystal to steer."
+      "Tooltip": "A widening wave sweeps through up to four targets."
     },
     "Meridian": {
       "DisplayName": "Meridian",
-      "Tooltip": "Line up as many as five targets."
+      "Tooltip": "A thread marks your aim. The beam pierces up to five targets."
     },
     "Sun": {
       "DisplayName": "Glass Sun",
-      "Tooltip": "Arcs gently through up to three enemies."
+      "Tooltip": "Arcs through the air. Bursts on impact or at the end of its flight."
     },
     "Void": {
       "DisplayName": "Void Crown",
-      "Tooltip": "Hunts visible targets and pierces two enemies."
+      "Tooltip": "Seeks a target and anchors a three-pulse vortex."
     },
     "Octave": {
       "DisplayName": "Octave",
-      "Tooltip": "One bounce. Four targets. Aim for the wall."
+      "Tooltip": "Splits into three prismatic rays on the first bounce."
     },
     "DewLens": {
       "DisplayName": "Dew Lens",
@@ -43,6 +43,18 @@
     "Pendulum": {
       "DisplayName": "Meridian Pendulum",
       "Tooltip": "Spend mana on Atlas spells to build up to three 2% damage marks. Expires after 2.5 s."
+    },
+    "RainLoom": {
+      "DisplayName": "Rain Loom",
+      "Tooltip": "Alternate two spells. Earn two seals in Atlas trials."
+    },
+    "DawnLoom": {
+      "DisplayName": "Dawn Loom",
+      "Tooltip": "Improved weaving. Select bindings I and II in the Atlas."
+    },
+    "ZenithLoom": {
+      "DisplayName": "Zenith Loom",
+      "Tooltip": "With all six seals, every fourth cast weaves both spells."
     }
   },
   "Projectiles": {

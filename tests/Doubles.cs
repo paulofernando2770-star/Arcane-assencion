@@ -11,17 +11,27 @@ using Terraria.ModLoader;
 
 namespace Microsoft.Xna.Framework.Graphics
 {
-    public readonly struct Color(int r,int g,int b) {
+    public readonly struct Color(int r,int g,int b,int a=255) {
+        public byte A => (byte)a;
         public byte R => (byte)r;
         public byte G => (byte)g;
         public byte B => (byte)b;
         public static Color White => new(255,255,255);
-        public static Color operator *(Color c,float x) => c;
+        public static Color operator *(Color c,float x) => new(c.R,c.G,c.B,(int)(c.A*Math.Clamp(x,0f,1f)));
     }
 }
 namespace Microsoft.Xna.Framework.Graphics
 {
-    public readonly struct Texture2D { public int Width => 16; public int Height => 16; }
+    public readonly struct Texture2D(string path) {
+        public string Name => path;
+        public int Width => DrawLog.Size(path).w;
+        public int Height => DrawLog.Size(path).h;
+    }
+    public readonly struct SpriteBatch {}
+    public static class SpriteBatchItem {
+        public static void DisabledClipping(){}
+        public static void EnableClipping(Rectangle a, Rectangle b,SpriteBatch s,bool flag){}
+    }
     public enum SpriteEffects { None }
 }
 namespace Terraria.Audio
@@ -45,6 +55,7 @@ namespace Terraria.GameContent
 }
 namespace Terraria.DataStructures
 {
+    public class EntitySource_ItemUse_WithAmmo : IEntitySource {}
     public class IEntitySource { public Item? Pointer; }
     public readonly struct EntitySource_ItemUse(Item? item) {
         public static bool Is(IEntitySource e) => e.Pointer != null;
@@ -63,6 +74,7 @@ namespace Terraria.DataStructures
 namespace Terraria
 {
     public class Condition {
+        public bool Met; public bool IsMet()=>Met;
         public static readonly Condition DownedSkeletron=new(),DownedEyeOfCthulhu=new(),Hardmode=new(),
             DownedMechBossAny=new(),DownedPlantera=new(),DownedCultist=new(),DownedMoonLord=new();
     }
@@ -78,6 +90,10 @@ namespace Terraria
     }
     public static class Main {
         public static Player LocalPlayer = new();
+        public static bool dayTime=true;
+        public static SpriteBatch spriteBatch;
+        public static Player[] player={LocalPlayer,new()};
+        public const int maxPlayers=2;
         public static int myPlayer=0,maxNPCs=2,screenWidth=825,screenHeight=276;
         public static NPC[] npc = { new(), new() };
         public static Vector2 screenPosition;
@@ -85,7 +101,11 @@ namespace Terraria
         public static uint GameUpdateCount;
         public static int Draws;
         public static void NewText(string t,Color c){}
-        public static void EntitySpriteDraw(Texture2D tex,Vector2 at,object? box,Color c,float a,Vector2 origin,float scale,SpriteEffects effect,float depth) => Draws++;
+        public static void EntitySpriteDraw(Texture2D tex,Vector2 at,Rectangle? box,Color c,float a,Vector2 origin,float scale,SpriteEffects effect,float depth) =>
+            EntitySpriteDraw(tex,at,box,c,a,origin,new Vector2(scale),effect,depth);
+        public static void EntitySpriteDraw(Texture2D tex,Vector2 at,Rectangle? box,Color c,float a,Vector2 origin,Vector2 scale,SpriteEffects effect,float depth) {
+            Draws++; DrawLog.Draw(tex,at,box,c,a,origin,scale);
+        }
     }
     public static class Lighting {
         public static int Added;
@@ -99,6 +119,9 @@ namespace Terraria
     public class Player {
         public int whoAmI,itemAnimation,itemAnimationMax,direction=1,statMana,statManaMax2=100;
         public Item HeldItem = new();
+        public bool releaseUseItem=true, active=true,dead;
+        public Vector2 Center,velocity;
+        public Item[] inventory=System.Array.ConvertAll(new int[59], x=>new Item());
         readonly Dictionary<Type,ModPlayer> players = new();
         public T GetModPlayer<T>() where T:ModPlayer,new(){
             if(!players.ContainsKey(typeof(T)))players[typeof(T)]=new T{Player=this};
@@ -107,7 +130,7 @@ namespace Terraria
     }
     public class Item {
         public static bool[] staff = new bool[9000];
-        public int type,width,height,rare,useStyle,useTime,useAnimation,damage,mana;
+        public int stack,type,width,height,rare,useStyle,useTime,useAnimation,damage,mana;
         public bool IsNull,accessory,autoReuse,Magic = true;
         public ModItem? ModItem;
         public Audio.SoundStyle UseSound;
@@ -116,6 +139,15 @@ namespace Terraria
         public void SetWeaponValues(int power,float knockback,int crit){damage=power;}
     }
     public class Projectile {
+        public int damage=40;
+        public bool killed;
+        public void Kill()=>killed=true;
+        public IEntitySource GetSource_FromThis()=>new();
+        public static List<Projectile> Spawned=new();
+        public static int NewProjectile(IEntitySource source,Vector2 pos,Vector2 v,int type,int dmg,float kb,int owner,float a0=0,float a1=0,float a2=0) {
+            Spawned.Add(new Projectile{Center=pos,velocity=v,type=type,damage=dmg,owner=owner,ai=new[]{a0,a1,a2}});
+            return Spawned.Count-1;
+        }
         public int type,width,height,aiStyle,owner,timeLeft,penetrate,localNPCHitCooldown;
         public Vector2 Center,velocity;
         public float[] ai = new float[3];
@@ -125,13 +157,20 @@ namespace Terraria
     }
     public static class Collision {
         public static bool Visible = true;
-        public static bool CanHitLine(Vector2 a,int w,int h,Vector2 b,int w2,int h2) => Visible;
+        public static float Wall = float.PositiveInfinity;
+        public static bool CheckAABBvLineCollision(Vector2 p,Vector2 size,Vector2 a,Vector2 b,float width, ref float point){
+            var center=p+size*.5f; var d=b-a;
+            float t=Math.Clamp(Vector2.Dot(center-a,d)/Math.Max(d.LengthSquared(),.001f),0,1);
+            var nearest=Vector2.Clamp(a+t*d,p,p+size);
+            return (a+t*d-nearest).LengthSquared() <= width*width/4;
+        }
+        public static bool CanHitLine(Vector2 a,int w,int h,Vector2 b,int w2,int h2) => Visible && b.X<Wall;
     }
     public class NPC {
         public struct HitInfo { public bool Crit; }
         public static bool downedMoonlord,downedAncientCultist,downedGolemBoss,downedPlantBoss,
             downedMechBossAny,downedMechBoss1,downedMechBoss2,downedMechBoss3,downedBoss3,downedQueenBee,downedBoss2,downedBoss1;
-        public bool IsNull,active;
+        public bool IsNull,active,friendly; public int type=1,lifeMax=200;
         public int width=12,height=12;
         public Vector2 position,Center;
         public bool CanBeChasedBy() => active;
@@ -166,8 +205,12 @@ namespace Terraria.ModLoader
     public static class ModContent {
         static class ConfigHolder<T> where T:class,new(){internal static T Instance=new();}
         public static T GetInstance<T>() where T:class,new() => ConfigHolder<T>.Instance;
-        public static int ProjectileType<T>() where T:ModProjectile => 1;
-        public static GameContent.Asset<T> Request<T>(string path) where T:new() => new();
+        public static int ItemType<T>() where T:ModItem => typeof(T)==typeof(ArcaneAscension.RainLoom)?8001:8002;
+        public static int ProjectileType<T>() where T:ModProjectile => typeof(T).Name switch {
+            "SproutStar"=>1,"ThornStar"=>2,"LuneStar"=>3,"TideStar"=>4,"MeridianStar"=>5,
+            "SunStar"=>6,"VoidStar"=>7,"OctaveStar"=>8,_=>throw new Exception()};
+        public static GameContent.Asset<T> Request<T>(string path) where T:new() =>
+            new(){Value=(T)(object)new Texture2D(path.Replace("ArcaneAscension/",""))};
     }
 #if !BUNNY_PORTABLE
     public class TooltipLine {
@@ -180,7 +223,12 @@ namespace Terraria.ModLoader
         public static bool TryGetMod(string id,out Mod value){value=new Mod();return Split&&id=="Split";}
     }
     public class Mod { public string Name => "ArcaneAscension"; public virtual void Unload(){} }
-    public class ModSystem { public virtual void OnWorldUnload(){} }
+    public class ModSystem {
+        public virtual void OnWorldUnload(){}
+        public virtual void Unload(){}
+        public virtual void UpdateUI(GameTime time){}
+        public virtual void ModifyInterfaceLayers(List<UI.GameInterfaceLayer> layers){}
+    }
     public class ModItem {
         public Mod Mod = new();
         public int Type=1;
@@ -189,6 +237,8 @@ namespace Terraria.ModLoader
         public virtual void SetStaticDefaults(){}
         public virtual void SetDefaults(){}
         public virtual void AddRecipes(){}
+        public virtual bool CanUseItem(Player player)=>true;
+        public virtual bool Shoot(Player p,EntitySource_ItemUse_WithAmmo s,Vector2 a,Vector2 b,int t,int d,float k)=>true;
         public virtual bool? UseItem(Player player) => null;
         public virtual void ModifyTooltips(List<TooltipLine> t){}
         public virtual void UpdateAccessory(Player p,bool hideVisual){}
@@ -198,6 +248,9 @@ namespace Terraria.ModLoader
         public int Type=1;
         public virtual void SetStaticDefaults(){}
         public virtual void SetDefaults(){}
+        public virtual bool ShouldUpdatePosition()=>true;
+        public virtual bool? CanDamage()=>null;
+        public virtual bool? Colliding(Rectangle p,Rectangle t)=>null;
         public virtual void AI(){}
         public virtual bool PreDraw(Player player,ref Color light) => true;
         public virtual void OnKill(int t){}
@@ -205,6 +258,9 @@ namespace Terraria.ModLoader
         public virtual bool OnTileCollide(Vector2 v) => true;
     }
     public class ModPlayer {
+        public virtual void Initialize(){}
+        public virtual void SaveData(IO.TagCompound t){}
+        public virtual void LoadData(IO.TagCompound t){}
         public Player Player=new();
         public virtual void OnEnterWorld(){}
         public virtual void ResetEffects(){}
@@ -242,6 +298,7 @@ namespace Terraria.ModLoader
 }
 namespace Terraria.ID
 {
+    public class NPCID { public const int TargetDummy=488; }
     public class ProjectileID {
         public const int Count=2000;
         public class Sets{ public static bool[] CultistIsResistantTo=new bool[9000]; }

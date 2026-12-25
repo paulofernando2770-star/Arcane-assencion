@@ -2,7 +2,7 @@
   "uid": "82f0e5a2-115b-493e-b787-2071c9140dcb",
   "id": "ArcaneAscension",
   "name": "Arcane Ascension",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "authors": [
     {
       "name": "Pepe"
@@ -10,6 +10,6 @@
   ],
   "type": "mod",
   "category": "Armas",
-  "summary": "Seis escolas de magia, 75 armas revisadas, oito cajados, dois acessórios e Atlas Arcano em português.",
+  "summary": "Grimório Vivo • oito magias, seis provas, três Teares e um Atlas interativo de 36 páginas.",
   "blVersion": 3
 }

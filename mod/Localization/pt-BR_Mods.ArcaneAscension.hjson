@@ -2,39 +2,39 @@
   "Items": {
     "Atlas": {
       "DisplayName": "Atlas Arcano",
-      "Tooltip": "Consulte a próxima etapa. Use para trocar o perfil visual."
+      "Tooltip": "Use na barra rápida para abrir. Veja as receitas e equipe seus selos."
     },
     "Sprout": {
       "DisplayName": "Broto Celeste",
-      "Tooltip": "Ganha velocidade nos primeiros 20 instantes do voo."
+      "Tooltip": "Abre duas folhas laterais após 12 instantes de voo."
     },
     "Thorn": {
       "DisplayName": "Ferrão Real",
-      "Tooltip": "Atravesse até três alvos com um tiro reto."
+      "Tooltip": "Estenda uma videira e mantenha os alvos entre a raiz e a ponta."
     },
     "Lune": {
       "DisplayName": "Lua Cativa",
-      "Tooltip": "Curva fechada até uma presa à vista."
+      "Tooltip": "A lâmina lunar volta até você. Cruze o alvo duas vezes."
     },
     "Tide": {
       "DisplayName": "Maré Astral",
-      "Tooltip": "Acelera em curva. Dê espaço para o cristal virar."
+      "Tooltip": "Uma frente de água que se alarga e atinge até quatro alvos."
     },
     "Meridian": {
       "DisplayName": "Meridiano",
-      "Tooltip": "Facho reto. Alinhe até cinco alvos."
+      "Tooltip": "O fio marca a mira. O raio atravessa até cinco alvos."
     },
     "Sun": {
       "DisplayName": "Sol de Vidro",
-      "Tooltip": "Faz uma curva suave e cruza até três inimigos."
+      "Tooltip": "Cai em arco. Detona no impacto ou ao fim do voo."
     },
     "Void": {
       "DisplayName": "Coroa do Vazio",
-      "Tooltip": "Persegue alvos à vista e perfura dois inimigos."
+      "Tooltip": "Persegue e ancora um vórtice de três pulsos."
     },
     "Octave": {
       "DisplayName": "Oitava",
-      "Tooltip": "Um ricochete. Quatro alvos. A parede é parte da mira."
+      "Tooltip": "Ao ricochetear, abre dois raios laterais."
     },
     "DewLens": {
       "DisplayName": "Lente de Orvalho",
@@ -43,6 +43,18 @@
     "Pendulum": {
       "DisplayName": "Pêndulo do Meridiano",
       "Tooltip": "Gaste mana com magias do Atlas para ganhar até 3 marcas de 2% de dano. Expiram após 2,5 s."
+    },
+    "RainLoom": {
+      "DisplayName": "Tear da Chuva",
+      "Tooltip": "Alterne duas magias. Requer dois selos nas Provas do Atlas."
+    },
+    "DawnLoom": {
+      "DisplayName": "Tear da Alvorada",
+      "Tooltip": "Tecelagem aprimorada. Escolha os vínculos I e II no Atlas."
+    },
+    "ZenithLoom": {
+      "DisplayName": "Tear do Zênite",
+      "Tooltip": "Com seis selos, todo quarto disparo reúne as duas magias."
     }
   },
   "Projectiles": {
