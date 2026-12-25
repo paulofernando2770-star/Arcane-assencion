@@ -1,0 +1,8 @@
+bin/
+obj/
+*.dll
+*.apk
+*.pdb
+*.user
+__pycache__/
+.vs/
