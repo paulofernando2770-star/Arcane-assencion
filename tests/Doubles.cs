@@ -139,8 +139,10 @@ namespace Terraria
 }
 namespace Terraria.ModLoader.Config
 {
+#if !BUNNY_PORTABLE
     public enum ConfigScope { ServerSide, ClientSide }
     public enum ConfigSaveResult { Success, NeedsReload }
+#endif
     public abstract class ModConfig {
         public abstract ConfigScope Mode {get;}
         public ModConfig Clone() => (ModConfig)MemberwiseClone();
@@ -153,25 +155,31 @@ namespace Terraria.ModLoader.Config
 namespace Terraria.ModLoader
 {
     public class DamageClass { public static readonly DamageClass Magic = new(); }
+#if !BUNNY_PORTABLE
     public struct StatModifier {
+        public static StatModifier Default => new(){Value=1};
+        public float ApplyTo(float damage) => Value*damage;
         public float Value;
         public static StatModifier operator *(StatModifier d,float f) => new(){Value=d.Value*f};
     }
+#endif
     public static class ModContent {
         static class ConfigHolder<T> where T:class,new(){internal static T Instance=new();}
         public static T GetInstance<T>() where T:class,new() => ConfigHolder<T>.Instance;
         public static int ProjectileType<T>() where T:ModProjectile => 1;
         public static GameContent.Asset<T> Request<T>(string path) where T:new() => new();
     }
+#if !BUNNY_PORTABLE
     public class TooltipLine {
         public string Text;
         public TooltipLine(Mod m,string name,string text){Text=text;}
     }
+#endif
     public static class ModLoader {
         public static bool Split;
         public static bool TryGetMod(string id,out Mod value){value=new Mod();return Split&&id=="Split";}
     }
-    public class Mod { public virtual void Unload(){} }
+    public class Mod { public string Name => "ArcaneAscension"; public virtual void Unload(){} }
     public class ModSystem { public virtual void OnWorldUnload(){} }
     public class ModItem {
         public Mod Mod = new();

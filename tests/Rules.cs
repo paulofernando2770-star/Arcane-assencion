@@ -38,11 +38,16 @@ for(int id=1;id<ItemID.Count;id++){
     known++;
     Assert(s.Damage is >=0 and <=9 && s.Speed is >=0 and <=5 && s.Save is >=0 and <=8 && s.School is >=0 and <6,"curve");
     float f=.8f,r=0;
-    var d=new StatModifier{Value=1.25f};
+    var d=StatModifier.Default*1.25f;
     tune.ModifyManaCost(it,hero,ref r,ref f);
     tune.ModifyWeaponDamage(it,hero,ref d);
-    Assert(Math.Abs(f-.8f*(1-s.Save*.01f))<.0001f && Math.Abs(d.Value-1.25f*(1+s.Damage*.01f))<.0001f,"multiply existing buffs");
+    Assert(Math.Abs(f-.8f*(1-s.Save*.01f))<.0001f && Math.Abs(d.ApplyTo(1)-1.25f*(1+s.Damage*.01f))<.0001f,"multiply existing buffs");
     Assert(Math.Abs(tune.UseSpeedMultiplier(it,hero)-(1+s.Speed*.01f))<.0001,"speed");
+#if BUNNY_PORTABLE
+    var mixed=new StatModifier(1.2f,1.1f,3f,4f);
+    tune.ModifyWeaponDamage(it,hero,ref mixed);
+    Assert(Math.Abs(mixed.ApplyTo(10)-(14*1.2f*1.1f*(1+s.Damage*.01f)+3f))<.0001f,"keep additive, flat, and base");
+#endif
     it.Magic=false; Assert(!Schools.Find(it,out _),"converted weapon");
 }
 Assert(known==75,"75 weapons");
@@ -87,8 +92,8 @@ for(int i=0;i<4;i++){
     Assert(state.Charge==Math.Min(i+1,3),"charge throttle");
     for(int j=0;j<14;j++)state.PostUpdate();
 }
-var boost=new StatModifier{Value=1};
-state.ModifyWeaponDamage(wand,ref boost);Assert(Math.Abs(boost.Value-1.06f)<.0001f,"charge limit");
+var boost=StatModifier.Default;
+state.ModifyWeaponDamage(wand,ref boost);Assert(Math.Abs(boost.ApplyTo(1)-1.06f)<.0001f,"charge limit");
 for(int j=0;j<136;j++)state.PostUpdate();
 Assert(state.Charge==0,"expiry");
 Console.WriteLine("OK 11 receitas, 8 cajados, 2 acessórios e expiração");
@@ -143,3 +148,7 @@ wake.OnSpawn(bolt,new IEntitySource{Pointer=foreign});
 wake.PostAI(bolt);wake.PostAI(bolt);Main.Draws=0;
 Assert(wake.PreDraw(bolt,hero,ref color)&&Main.Draws==0,"foreign origin");
 Console.WriteLine("OK 750 solicitações de impacto, teto de luz e desenho, acessibilidade, autoria dos disparos");
+
+#if BUNNY_PORTABLE
+Console.WriteLine("OK StatModifier, TooltipLine, ConfigScope e ConfigSaveResult do checkout oficial");
+#endif

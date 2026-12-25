@@ -8,4 +8,16 @@
   <ItemGroup>
     <Compile Include="../mod/*.cs"/>
   </ItemGroup>
+  <!-- Optional use of original portable types from a local checkout.
+       No dependency on these files in the distributed mod. -->
+  <PropertyGroup Condition="'$(BunnySource)' != ''">
+    <ApiRoot>$(BunnySource)/csharp/BunnyLoader/Terraria/ModLoader</ApiRoot>
+    <DefineConstants>$(DefineConstants);BUNNY_PORTABLE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(BunnySource)' != ''">
+    <Compile Include="$(ApiRoot)/StatModifier.cs"/>
+    <Compile Include="$(ApiRoot)/TooltipLine.cs"/>
+    <Compile Include="$(ApiRoot)/Config/ConfigScope.cs"/>
+    <Compile Include="$(ApiRoot)/Config/ConfigSaveResult.cs"/>
+  </ItemGroup>
 </Project>
