@@ -1,54 +1,63 @@
-# Arcane Ascension 0.3.0 · Oitava
+# Arcane Ascension 0.4.0 · Grimório Vivo
 
-Expansão de magia para Terraria Mobile com Bunny Loader. Oito cajados, duas relíquias, seis escolas de magia e um Atlas em português acompanham o personagem até depois do Senhor da Lua.
+**[Baixar para o Bunny Loader (.bl)](https://github.com/paulofernando2770-star/Arcane-assencion/raw/22c93a1a9d6ec840258c941d14bb845f04abf1ef/entregas/ArcaneAscension-0.4.0.bl)** · [Mesmo arquivo em ZIP](https://github.com/paulofernando2770-star/Arcane-assencion/raw/22c93a1a9d6ec840258c941d14bb845f04abf1ef/entregas/ArcaneAscension-0.4.0.zip) · [Testes e limitações](docs/validacao.md)
 
-**[Baixar o mod em .bl](https://github.com/paulofernando2770-star/Arcane-assencion/raw/cc7905729c9f04a4e2850ff092cb2aad5a443c79/entregas/ArcaneAscension-0.3.0.bl)** · [Mesmo pacote em .zip](https://github.com/paulofernando2770-star/Arcane-assencion/raw/cc7905729c9f04a4e2850ff092cb2aad5a443c79/entregas/ArcaneAscension-0.3.0.zip) · [Relatório de testes](docs/validacao.md)
+Versão para teste no Android. Os testes usaram código oficial do Bunny Loader e uma simulação das partes nativas do jogo. Ainda falta executar o pacote em um aparelho com a DLL da instalação de destino.
 
-Versão de teste. A compilação no aplicativo Android, o desempenho em aparelho físico e a execução com Split ainda precisam de confirmação. O pacote leva o código em C# para compilação pelo próprio Bunny Loader.
+## Como começar
 
-## Instalar no celular
+1. Faça backup do personagem, do mundo e dos dados de mods pelo Bunny Loader. Guarde o pacote anterior. Esta atualização mantém o mesmo identificador e substitui a instalação anterior.
+2. Baixe só um dos arquivos acima, sem extrair. Abra **Pacotes → Importar pacote**, escolha o arquivo, ative **Arcane Ascension** e reinicie o jogo. Para o primeiro teste, use uma cópia do mundo só com o Arcane ativo.
+3. Na bancada, use **5 madeiras para o Atlas Arcano** e **12 madeiras e 2 estrelas caídas para o Broto Celeste**. Se você já tem o livro da versão anterior, pode usar o mesmo.
+4. Selecione o livro na barra rápida e toque no botão de usar o item. Abra em um lugar seguro. O mundo continua em movimento. Toque em **Fechar** para voltar.
+5. Comece por **Provas → Bosque**. Acerte inimigos com o Broto e experimente pular para acertar no ar. Assim você avança também na prova de Maré. Use **Forja → Receitas dos Teares** para conferir o que falta para criar seu primeiro Tear.
 
-1. Faça uma cópia do personagem e do mundo e guarde o pacote 0.2.0. A atualização reutiliza o identificador original e o aplicativo pode pedir confirmação para substituí-lo.
-2. Baixe apenas um dos arquivos acima. Mantenha o arquivo fechado. Se o celular mostrar uma página do GitHub, toque em **Download raw file**.
-3. No Bunny Loader, abra **Pacotes → Importar pacote → Escolher arquivo** e selecione o arquivo baixado. Ative **Arcane Ascension 0.3.0**.
-4. Para o primeiro teste, deixe só este mod ativo. Toque em **Jogar** ou reinicie o jogo pelo menu de mods. Após confirmar a abertura, repita com o Split ativado em uma cópia do mundo.
-5. Na bancada, crie o **Atlas Arcano** com 5 madeiras e o **Broto Celeste** com 12 madeiras e 2 estrelas caídas. A descrição do livro acompanha o progresso do mundo. Use o livro para alternar o perfil de efeitos.
+![Prévia dos feitiços em movimento](docs/feiticos.gif)
 
-O arquivo **Code → Download ZIP** do repositório inclui testes e documentação e não serve para importar no aplicativo. Para voltar à versão anterior, reimporte o pacote 0.2.0 e restaure o backup do mundo e do personagem.
+A animação reproduz comandos de desenho do mod em uma cena de teste com tempo desacelerado e colisões simuladas. A imagem do livro usa o layout da interface com fonte e painéis aproximados. Ambas as prévias ficam fora do pacote.
 
-## Escolas de magia
+## Oito formas de atacar
 
-![Seis selos, cajados, projétil e acessórios do pacote](docs/escolas.png)
+| Cajado | Como tirar proveito |
+|---|---|
+| Broto Celeste | Dê espaço ao broto. Duas folhas se abrem depois de 12 ticks para pegar os inimigos dos lados. |
+| Ferrão Real | Faça os inimigos cruzarem a videira enquanto ela cresce e recolhe. Ela fica presa ao ponto de lançamento. |
+| Lua Cativa | Lance, depois mude de posição. O caminho de volta acompanha o personagem e pode atingir um alvo novamente. |
+| Maré Astral | Mire entre inimigos em alturas diferentes. A frente de água se alarga até 90 pixels. |
+| Meridiano | Um fio mostra a linha de tiro. O raio acende no oitavo tick, atinge até cinco alvos e para na parede. |
+| Sol de Vidro | Faça a carga cair em arco sobre o grupo. O contato ou o fim do voo cria uma explosão com raio de até 68 pixels. |
+| Coroa do Vazio | Plante um vórtice na rota do inimigo. Ele procura um alvo próximo, ancora e ataca em três pulsos. |
+| Oitava | Mire numa parede. No primeiro ricochete, o disparo central abre dois raios laterais. Os dois não se multiplicam de novo. |
 
-A imagem apresenta as máscaras antes da coloração e uma seleção dos sprites. Da esquerda para a direita, os selos representam Maré, Brasa, Bosque, Aurora, Eclipse e Éter. No jogo, a Maré acompanha o voo com ondas azuis, a Brasa sobe em faíscas, o Bosque intercala folhas verdes, a Aurora alinha feixes dourados, o Eclipse faz uma curva violeta e o Éter desenha fragmentos turquesa.
+As 75 armas originais contempladas mantêm seus ataques nativos. Projéteis mágicos diretos identificados recebem efeitos de uma das seis escolas e podem avançar nas provas e ativar ecos. O efeito visual pode ser desligado separadamente das regras de jogo.
 
-## Caminhos de criação
+## Dentro do Atlas
 
-| Cajado | Dano / mana / intervalo em ticks | Ingredientes e estação | Uso |
+![Prévia da Forja, com contagem da mochila](docs/atlas.png)
+
+**Jornada** abre no capítulo detectado pelos chefes derrotados. Há 12 capítulos com rotas, equipamento, táticas e atalhos para as receitas.
+
+**Forja** usa as 14 receitas do próprio mod. Mostra quantidades na mochila, materiais em falta, onde buscá-los, estação e condição do mundo. Os atalhos levam à receita. A fabricação acontece na estação do jogo.
+
+**Provas** registra o avanço por personagem. O intervalo entre acertos que concedem progresso é de 18 ticks, cerca de 0,3 s a 60 ticks/s. Um mesmo golpe pode cumprir várias condições. Bonecos de treino, alvos amigáveis e ecos não dão progresso.
+
+| Selo | Quando abre | Prova | Eco |
 |---|---|---|---|
-| Broto Celeste | 10 / 4 / 28 | 12 madeiras e 2 estrelas caídas na bancada | Acelera nos primeiros 20 ticks |
-| Ferrão Real | 18 / 7 / 26 | 7 esporos da selva, 5 ferrões e 1 Brilho da Lua na bigorna | Atravessa até 3 alvos |
-| Lua Cativa | 28 / 9 / 27 | 1 livro, 18 ossos e 3 estrelas caídas na bigorna após Esqueletron | Faz curvas fechadas |
-| Maré Astral | 40 / 11 / 22 | 12 fragmentos de cristal, 7 almas de luz e 3 corais na bigorna no Hardmode | Acelera e acompanha o alvo |
-| Meridiano | 55 / 13 / 21 | 12 barras sagradas e 8 almas de luz na bigorna avançada após um mecânico | Perfura até 5 alvos alinhados |
-| Sol de Vidro | 74 / 15 / 19 | 9 ectoplasmas, 7 barras de clorofita e 2 rubis na bigorna avançada após Plantera | Curva suave e até 3 alvos |
-| Coroa do Vazio | 106 / 16 / 16 | 16 fragmentos de Nebulosa no Manipulador Antigo após o Cultista | Busca alvos e perfura até 2 |
-| Oitava | 148 / 19 / 15 | 18 fragmentos de Nebulosa, 10 barras de Luminita e 3 diamantes no Manipulador Antigo após o Senhor da Lua | Ricocheteia uma vez e alcança até 4 alvos diferentes |
+| Bosque | Início | Acerte 6 vezes | Ferrão Real |
+| Maré | Início | Acerte 10 vezes enquanto sobe ou cai | Maré Astral |
+| Brasa | Olho de Cthulhu ou Hardmode | Acerte 8 vezes abaixo de meia mana | Sol de Vidro |
+| Eclipse | Esqueletron ou Hardmode | Acerte 12 vezes à noite | Lua Cativa |
+| Aurora | Um mecânico ou Plantera | Acerte 9 vezes a 14 blocos ou mais | Meridiano |
+| Éter | Plantera | Alterne escolas em até 5 s por 6 vezes | Coroa do Vazio |
 
-**Lente de Orvalho.** Após o Olho de Cthulhu, combine 2 lentes, 1 cristal de mana e 2 Brilhos da Lua na bigorna. Abaixo de metade da mana, a Lente multiplica o custo das magias reconhecidas por 0,88.
+**Tear** mostra os seus dois vínculos. Os dois primeiros selos são equipados automaticamente. Troque-os na página de cada prova. O vínculo I dispara um eco de potência reduzida ao completar quatro marcas. Um acerto válido dá uma marca, ou duas ao trocar de escola dentro de cinco segundos. As marcas expiram fora da sequência.
 
-**Pêndulo do Meridiano.** Após o primeiro chefe mecânico, leve 8 barras sagradas, 5 almas da luz e 5 almas da noite à bigorna avançada. Conjurações que gastam mana geram até 3 marcas de 2% de dano, com intervalo mínimo de 14 ticks e duração renovável de 150 ticks. O Atlas mostra a carga.
+- **Tear da Chuva** — 3 safiras, 4 estrelas caídas e 10 madeiras na bigorna. Requer dois selos para usar. Alterna as duas magias escolhidas.
+- **Tear da Alvorada** — entregue o Tear da Chuva, 12 fragmentos de cristal e 6 almas da noite numa bigorna de mithril ou oricalco no Hardmode.
+- **Tear do Zênite** — combine o Tear da Alvorada com 14 fragmentos de Nebulosa e 6 de Poeira Estelar no Manipulador Antigo depois do Cultista.
 
-## Personalizar
+Ao dominar os seis selos, todos os Teares ganham **Confluência**. A cada quarto uso, os dois feitiços saem juntos com potência parcial. Experimente Aurora com Maré em corredores ou Eclipse com Brasa contra alvos móveis.
 
-O padrão é **Equilibrado** e o tremor começa desligado. Em **Configuração de mods → Arcane Ascension**, ajuste os efeitos em **Sentidos arcanos**. Reduzir flashes corta luzes, partículas, brilho difuso e tremor adicionais e suaviza as marcas. Os efeitos nativos do jogo continuam ativos.
+**Opções** reúne perfis, controles de luz, tremor, flashes, áudio de impacto e efeitos nas armas originais. Para evitar sobreposição com outro mod, ajuste também **Configuração de mods → Arcane Ascension → Regras do mundo**. Desativar os ajustes das armas originais restringe seus bônus, provas e ecos às armas do Arcane.
 
-| Perfil | Desenhos extras por tick | Partículas | Luzes | Impactos visuais |
-|---|---:|---:|---:|---:|
-| Leve | 18 | 2 | 0 | 1 |
-| Equilibrado | 64 | 10 | 4 | 2 |
-| Cinematográfico | 128 | 22 | 9 | 4 |
-
-Se outro mod ajustar as mesmas armas, desligue **Ajustar as 75 armas originais** em **Regras do mundo**. Isso também restringe os bônus dos dois acessórios aos cajados do Arcane. Os efeitos nas armas originais têm uma chave separada.
-
-[Ordem de trabalho #1](https://github.com/paulofernando2770-star/Arcane-assencion/issues/1) · [Versão preservada](https://github.com/paulofernando2770-star/Arcane-assencion/tree/baseline/arcane-0.2.0) · [Guia de instalação do Bunny Loader](https://github.com/JonataOliveiraa/Bunny-Loader/wiki/Installing-Mods)
+[Versão 0.3.0 preservada](docs/guia-0.3.0.md) · [Ordem #1](https://github.com/paulofernando2770-star/Arcane-assencion/issues/1) · [Instalação no Bunny Loader](https://github.com/JonataOliveiraa/Bunny-Loader/wiki/Installing-Mods)
