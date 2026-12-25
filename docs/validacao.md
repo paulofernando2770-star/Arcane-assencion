@@ -1,75 +1,66 @@
-# Relatório de entrega · Arcane Ascension 0.3.0
+# Testes da 0.4.0 · Grimório Vivo
 
-[Guia e downloads](../README.md) · [Ordem #1](https://github.com/paulofernando2770-star/Arcane-assencion/issues/1)
+[Como instalar e jogar](../README.md) · [Histórico de testes da 0.3.0](validacao-0.3.0.md)
 
-## Ponto de partida
+## Resultado
 
-O repositório estava vazio. O conteúdo do ZIP 0.2.0 enviado pelo autor foi preservado em [cba153c](https://github.com/paulofernando2770-star/Arcane-assencion/commit/cba153c2e64d70eb549fed79d0cd67f485f17ca7), na branch `baseline/arcane-0.2.0`. A entrega está em `feature/arcane-0.3.0`. O UID, o ID, o autor, os nomes internos dos sete cajados e respectivos projéteis, o Atlas e os 23 PNGs do original foram mantidos.
+O pacote foi montado com o [empacotador oficial](https://github.com/JonataOliveiraa/Bunny-Loader/blob/8b8c6eb328e5b973ba3b6860bde32b2cbd1b8ec3/tools/mods/pack.py). Contém C# e recursos para o Bunny Loader compilar no celular. A referência binária do APK de destino ficou indisponível. A execução no Android segue pendente.
 
-O original concentrava a lógica num único arquivo, com dois perfis em memória. O efeito de um disparo podia ser escolhido pela arma na mão quando o projétil surgia. Isso afetava projéteis indiretos e trocas de equipamento. A versão 0.3.0 verifica a origem do disparo. Projéteis indiretos sem item identificável ficam com os efeitos normais.
+- Arquivo de 229.848 bytes, nas extensões .bl e .zip, com 79 arquivos e manifesto na raiz. Downloads recuperados pela API do GitHub, comparados byte a byte e validados com unzip. Os 23 PNGs originais e as 57 armas da 0.2.0 continuam presentes. Nenhuma DLL, prévia ou ferramenta de teste entra na distribuição.
+- SHA-256 dos dois pacotes — `4a5b07dcdf809207701b5946638a112cf2af2f361b594125e514d3196b29eb13`.
+- Branch `feature/arcane-0.4.0` derivada de `92fec7a` da 0.3.0. O pacote anterior e a base 0.2.0 continuam disponíveis.
 
-## O que mudou
+## Verificações executadas
 
-| Arquivo | Responsabilidade |
+| Área | Evidência |
 |---|---|
-| [ArcaneAscension.cs](../mod/ArcaneAscension.cs) | Preferências do cliente, regras do mundo, custo de mana, marcas temporárias e tremor opcional |
-| [Schools.cs](../mod/Schools.cs) | Tabela das 57 armas originais mais 18, filtradas por ID e classe mágica. Bônus multiplicativos de até 9% de dano, 5% de velocidade de uso e 8% de economia de mana |
-| [Wands.cs](../mod/Wands.cs) | Oito cajados e dois acessórios. Busca de alvo em até 440 pixels a cada oito atualizações nos quatro projéteis guiados. A Oitava usa um único ricochete e sinaliza a alteração da trajetória para a rede |
-| [Atlas.cs](../mod/Atlas.cs) | Recomendações em português segundo o mundo, próximo objetivo, acessórios equipados e alternância de perfil |
-| [Effects.cs](../mod/Effects.cs) | Seis famílias com selos, trajetórias visuais, luz, pulsos e áudio. Limites de gasto globais por tick, 12 pulsos reaproveitados, descarte fora da câmera e limpeza ao sair do mundo |
+| API | Conferidas 79 assinaturas de métodos sobrescritos e as condições de receitas contra o código público do Bunny Loader no commit [8b8c6eb](https://github.com/JonataOliveiraa/Bunny-Loader/tree/8b8c6eb328e5b973ba3b6860bde32b2cbd1b8ec3). A comparação de assinaturas não verifica cada membro gerado a partir do jogo. |
+| Regras | Duas execuções aprovadas no .NET 10, uma com interfaces simuladas e outra com código oficial para modificadores, configuração, interface, eventos de toque e serialização. Os demais componentes, como colisões do mapa, permanecem simulados. |
+| Feitiços | Oito desenhos principais distintos, seis efeitos para magias nativas, abertura de folhas, videira, retorno ao jogador em movimento, crista da onda, raio e obstáculos, explosão, três pulsos, ricochete e prevenção de cópias por jogadores remotos. |
+| Campanha | 12 estados de mundo, requisitos dos selos em fases distintas, 30 pares ordenados, alternância, quarto disparo, limitação de ecos, alvos excluídos e expiração. Conferidas as 14 receitas e a soma de pilhas na mochila. |
+| Persistência | Entrada sem dados prévios, gravação e leitura das provas e vínculos por TagCompound e TagJson oficiais. Verificadas entradas parciais, índices inválidos e limites das contagens. O teste usa memória e não abre o arquivo real de um personagem. |
+| Livro | 36 páginas em 1024 × 512, 825 × 276 e 1280 × 576 unidades de interface. Região de toque registrada, navegação por eventos simulados com UserInterface e UIElement oficiais, ajuste de perfil, seleção, fechamento manual e por morte. A suíte desativa apenas o intervalo inicial de 200 ms de bloqueio de cliques durante a simulação. |
+| Efeitos | Teste de 750 pedidos de impacto concentrados, com limites para desenhos adicionais, luzes, partículas e áudio. O efeito principal independe do orçamento de decoração. Os números de operações não medem FPS. |
+| Outros mods | Identificadores e manifesto do Split 1.3.7 conferidos. Testados filtros de item e projétil externo, presença simulada de Split e alternância das opções. A execução conjunta ainda precisa de um aparelho. |
 
-O tremor dura até cinco ticks, com deslocamento horizontal máximo de 1,75 pixel e pelo menos 25 ticks entre ativações. Há intervalo mínimo de sete ticks entre sons de impacto adicionais e limite de duas instâncias por estilo de som. As armas originais conservam o áudio de disparo. Os cajados do Arcane usam os novos sons de conjuração.
+A compilação com arquivos oficiais isolados emitiu os avisos CS0649 para os campos internos `TooltipLine.RoleColor` e `GameInterfaceLayer.Native`, que o restante do aplicativo preenche. A suíte independente passou sem avisos.
 
-As armas originais mantêm os seus projéteis, IA e desenho. As regras ignoram itens ausentes da tabela e itens que perderem a classe mágica. O ajuste real pode variar por arredondamento do Terraria, bônus, modificadores e efeitos de outros mods. As marcas do Pêndulo são temporárias. Não foi adicionado um formato de save.
+## Como reproduzir
 
-## Verificações concluídas
-
-- **Integridade** — arquivo gerado com [pack.py do Bunny Loader](https://github.com/JonataOliveiraa/Bunny-Loader/blob/8b8c6eb328e5b973ba3b6860bde32b2cbd1b8ec3/tools/mods/pack.py). 62 arquivos com manifesto na raiz, cópias .bl e .zip idênticas. Os dois downloads foram relidos pela API do GitHub e conferidos byte a byte. Os testes, scripts, referências e binários externos ficam fora.
-- **API** — 57 assinaturas de métodos sobrescritos e todas as condições de receita confrontadas com o [código público do Bunny Loader](https://github.com/JonataOliveiraa/Bunny-Loader/tree/8b8c6eb328e5b973ba3b6860bde32b2cbd1b8ec3). A revisão corrigiu a importação de `Microsoft.Xna.Framework.Graphics.Color` no Atlas e nos projéteis e verificou que `Texture2D` é um tipo por valor.
-- **Regras em .NET 10** — a suíte compila os cinco arquivos do mod com substitutos do jogo. Uma segunda execução usou diretamente `StatModifier`, `TooltipLine`, `ConfigScope` e `ConfigSaveResult` do projeto oficial. Ambas passaram. O trecho oficial isolado emitiu um aviso CS0649 para `TooltipLine.RoleColor`, preenchido fora desse recorte no aplicativo.
-- **Jogo simulado** — 75 entradas de balanceamento, composição com bônus preexistentes, 11 receitas registradas, oito trajetórias, parede e visão, reflexão única, limite de marcas, expiração, limiar da Lente, 12 estados do Atlas e três perfis. A progressão do dano nominal por intervalo foi verificada sem defesa, crítico ou recarga de mana.
-- **Efeitos** — 250 solicitações simultâneas de impacto por perfil, 750 no total, com limites de desenhos, luzes, partículas e áudio. Conferidos também o modo de flashes reduzidos, a conservação do sprite principal e a autoria do disparo após trocar de item. Estes testes contam operações, sem medir FPS ou aparência final.
-- **Conteúdo** — seis novos selos, seis máscaras de rastro, brilho, quatro sprites de equipamento e projétil, doze sons OGG mono de 32 kHz. Os áudios foram decodificados com FFmpeg. Picos individuais entre 0,513 e 0,647 da escala máxima. Mistura simultânea ainda precisa de audição no jogo.
-- **Split** — verificados o manifesto do [Split 1.3.7](https://github.com/JonataOliveiraa/Bunny-Loader-CSharp-Mods/releases/tag/mod-Split-v1.3.7), identificadores distintos e ausência de dependência obrigatória. A leitura de metadados do Split indicou referência a BunnyLoader 2.0.0.0. A suíte simulou presença do Split, exclusão de armas e projéteis estrangeiros e a desativação independente de ajustes e efeitos. Isso não comprova compatibilidade de execução.
-
-## Validação pendente
-
-A versão mais recente do app foi indicada pelo autor, mas a DLL daquela instalação e um Android com o jogo não estavam disponíveis. O código público pode estar adiante do APK. Falta confirmar compilação com a referência exata, importação, áudio, desenho, toque, equilíbrio de uma campanha real, persistência após reinício, FPS, multiplayer e interação com Split e demais mods. Estes resultados não foram presumidos.
-
-1. Testar o pacote atualizado em uma cópia de mundo novo e de mundo avançado com personagens separados. Confirmar a recompilação e os itens antigos ao atualizar a 0.2.0.
-2. Criar o Atlas e o Broto na bancada. Alternar os três perfis e reiniciar. Conferir leitura em tela pequena, tremor desligado por padrão e flashes reduzidos.
-3. Provar cada cajado contra alvo imóvel, grupo e inimigo com parede no caminho. Na Oitava, observar um ricochete e o fim na segunda parede. Conferir o custo da Lente e o desaparecimento das marcas após 2,5 segundos a 60 ticks/s.
-4. Repetir na mesma arena com Split 1.3.7. Comparar uma arma original, uma do Arcane e uma do Split com regras ligadas e desligadas. Verificar projéteis após trocar de item e efeitos indiretos. Testar em rede separadamente.
-5. Comparar a mesma cena com efeitos desligados nas armas originais e com cada perfil, alternando a ordem. Anotar aparelho, versões, duração, quedas, temperatura e estabilidade. Havendo erro, preservar o primeiro diagnóstico do compilador ou log.
-
-## Reproduzir no computador
-
-Use o .NET 10 e o Python 3. Para o teste com arquivos oficiais, defina `BUNNY` como caminho absoluto do checkout acima, `ORIGINAL` como o ZIP 0.2.0 e `SPLIT` como o pacote 1.3.7. Para a compilação vinculada à instalação, `BUNNY_DLL` deve apontar para a [referência extraída do próprio APK](https://github.com/JonataOliveiraa/Bunny-Loader/wiki/Setup-on-PC), fora do repositório.
+Use a raiz do projeto, SDK .NET 10 e Python 3. Para a segunda modalidade, defina BUNNY como o caminho absoluto do checkout oficial citado acima. ORIGINAL e SPLIT são caminhos dos pacotes de referência. A DLL do APK fica fora do repositório.
 
 ```sh
 dotnet run --project tests/Rules.csproj -c Release
 python3 -B tests/audit.py
 dotnet run --project tests/Rules.csproj -c Release -p:BunnySource="$BUNNY"
 python3 -B tests/audit.py --loader "$BUNNY" --original "$ORIGINAL" --split "$SPLIT"
-dotnet build ArcaneAscension.csproj -c Release -p:BunnyReference="$BUNNY_DLL"
-```
-
-A última linha requer a DLL real e fica como etapa pendente. Os identificadores usados apenas pelos testes estão em [ItemIDs.cs](../tests/ItemIDs.cs), com nomes conferidos na [tabela do TEdit](https://github.com/TEdit/Terraria-Map-Editor/blob/543a84f71f79848b0d6e167afb0e0ed48a117f47/src/TEdit.Terraria/Data/items.json). O mod consulta os IDs do próprio Terraria.
-
-Para reempacotar sem incluir arquivos de teste, execute na raiz do repositório.
-
-```sh
-python3 -B "$BUNNY/tools/mods/pack.py" "$PWD/mod"
-cp "$BUNNY/build/mods-packs/ArcaneAscension-0.3.0.bl" entregas/
-cp entregas/ArcaneAscension-0.3.0.bl entregas/ArcaneAscension-0.3.0.zip
-python3 -B tests/audit.py
 git diff --check
 ```
 
-Os geradores de arte e som estão em [art.mjs](../tools/art.mjs) e [sounds.py](../tools/sounds.py). Node.js 22, NumPy e FFmpeg são usados apenas para gerar recursos. O celular não precisa dessas ferramentas.
+A verificação restante com a referência do APK é `dotnet build ArcaneAscension.csproj -c Release -p:BunnyReference="$BUNNY_DLL"`. A [documentação do Bunny Loader](https://github.com/JonataOliveiraa/Bunny-Loader/wiki/Setup-on-PC) explica como obter a referência correspondente.
 
-| Arquivo | SHA-256 |
-|---|---|
-| ZIP de origem | `e1f896eeeadea2753b58be95c9915b5c45ba80d00e5669f68e1f8c0c10cd47d5` |
-| 0.3.0 corrigida, 108.101 bytes | `ecc9da526099900c2a364ff6497b57cf40e3a69d60096ed6b65499bc6f088d5e` |
-| Split 1.3.7 verificado | `61fa90c808818609b54b0ab16c0818b70716d248e4a9ae55da1578acc723cc32` |
+## Arte e prévias
+
+[Spells.cs](../mod/Spells.cs) controla trajetórias e colisões. [SpellArt.cs](../mod/SpellArt.cs) seleciona os quadros de nove sequências de oito poses. [Workshop.cs](../mod/Workshop.cs) alimenta a Forja e registra as receitas. [Grimoire.cs](../mod/Grimoire.cs) separa os dados persistentes das marcas de combate.
+
+As prévias usam [Preview.cs](../tests/Preview.cs) para registrar as chamadas de desenho e o posicionamento dos elementos reais do livro em simulação. O visualizador usa Node 22+, @napi-rs/canvas e FFmpeg. As trajetórias são mostradas em câmera lenta, com escala ajustada por quadro da galeria, em uma arena sintética. Fonte, painéis, iluminação e leitura em movimento podem diferir no celular.
+
+```sh
+node tools/motion.mjs
+ARCANE_PREVIEW=/tmp/arcane-demo dotnet run --project tests/Rules.csproj -c Release -p:BunnySource="$BUNNY"
+node tools/preview.cjs /tmp/arcane-demo
+ffmpeg -y -framerate 30 -i /tmp/arcane-demo/f%03d.png -filter_complex "[0:v]fps=20,scale=960:-2:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" -loop 0 docs/feiticos.gif
+cp /tmp/arcane-demo/book1.png docs/atlas.png
+python3 -B "$BUNNY/tools/mods/pack.py" "$PWD/mod"
+cp "$BUNNY/build/mods-packs/ArcaneAscension-0.4.0.bl" entregas/
+cp entregas/ArcaneAscension-0.4.0.bl entregas/ArcaneAscension-0.4.0.zip
+python3 -B tests/audit.py
+```
+
+## Roteiro no Android
+
+1. Atualizar uma cópia da instalação 0.3.0. Confirmar entrada no mundo, permanência de cajados antigos e abertura pelo botão de usar o Atlas.
+2. Validar textos, posição dos botões e toques nas bordas das abas com escalas de interface diferentes. Abrir a Forja antes e depois de coletar materiais. Os números consultam a mochila, sem contar baús nem bancos.
+3. Verificar um personagem novo e outro avançado. Despertar dois selos, equipar, fechar o jogo e confirmar a seleção depois de entrar novamente. Testar a passagem do quarto disparo quando todas as provas estiverem concluídas.
+4. Comparar um corredor baixo, uma arena aberta e um grupo de inimigos com cada cajado. Verificar efeitos e custo de mana sem acessórios e com a Lente e o Pêndulo. Validar os três perfis, flashes reduzidos e áudio.
+5. Repetir com Split e em multiplayer. Conferir se o parceiro vê o mesmo disparo sem duplicação e se os ecos continuam vinculados ao dono. Medir FPS no aparelho em condições equivalentes. Correção visual, balanceamento de campanha, desempenho e compatibilidade real seguem em avaliação.

@@ -1,6 +1,7 @@
 namespace Terraria.ID;
 public static class ItemID
 {
+    public const int Sapphire = 177, FragmentStardust = 3459;
     public const int Count = 7000;
     public const int AmberStaff = 3377;
     public const int AmethystStaff = 739;
