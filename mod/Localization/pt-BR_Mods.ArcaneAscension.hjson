@@ -1,0 +1,59 @@
+{
+  "Items": {
+    "Atlas": {
+      "DisplayName": "Atlas Arcano",
+      "Tooltip": "Leia as dicas aqui. Use para alternar os efeitos."
+    },
+    "Sprout": {
+      "DisplayName": "Broto Celeste",
+      "Tooltip": "Uma semente que acelera no ar."
+    },
+    "Thorn": {
+      "DisplayName": "Ferrão Real",
+      "Tooltip": "Perfura até três inimigos em linha."
+    },
+    "Lune": {
+      "DisplayName": "Lua Cativa",
+      "Tooltip": "Uma lua que busca inimigos à vista."
+    },
+    "Tide": {
+      "DisplayName": "Maré Astral",
+      "Tooltip": "Cristal guiado que ganha velocidade."
+    },
+    "Meridian": {
+      "DisplayName": "Meridiano",
+      "Tooltip": "Atravessa até cinco alvos em linha."
+    },
+    "Sun": {
+      "DisplayName": "Sol de Vidro",
+      "Tooltip": "Arco suave que perfura três alvos."
+    },
+    "Void": {
+      "DisplayName": "Coroa do Vazio",
+      "Tooltip": "Estrela de alta precisão. Atinge até dois alvos."
+    }
+  },
+  "Projectiles": {
+    "SproutStar": {
+      "DisplayName": "Broto Celeste"
+    },
+    "ThornStar": {
+      "DisplayName": "Ferrão Real"
+    },
+    "LuneStar": {
+      "DisplayName": "Lua Cativa"
+    },
+    "TideStar": {
+      "DisplayName": "Maré Astral"
+    },
+    "MeridianStar": {
+      "DisplayName": "Meridiano"
+    },
+    "SunStar": {
+      "DisplayName": "Sol de Vidro"
+    },
+    "VoidStar": {
+      "DisplayName": "Coroa do Vazio"
+    }
+  }
+}

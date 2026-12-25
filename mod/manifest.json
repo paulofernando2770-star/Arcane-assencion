@@ -1,0 +1,15 @@
+{
+  "uid": "82f0e5a2-115b-493e-b787-2071c9140dcb",
+  "id": "ArcaneAscension",
+  "name": "Arcane Ascension",
+  "version": "0.2.0",
+  "authors": [
+    {
+      "name": "Pepe"
+    }
+  ],
+  "type": "mod",
+  "category": "Armas",
+  "summary": "57 armas ajustadas, 7 cajados, 6 runas e Atlas Arcano.",
+  "blVersion": 3
+}
