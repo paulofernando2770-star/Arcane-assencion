@@ -1,59 +1,103 @@
 {
   "Items": {
     "Atlas": {
-      "DisplayName": "Atlas Arcano",
-      "Tooltip": "Leia as dicas aqui. Use para alternar os efeitos."
+      "DisplayName": "Arcane Atlas",
+      "Tooltip": "Use to cycle visual presets. The field guide is in Portuguese."
     },
     "Sprout": {
-      "DisplayName": "Broto Celeste",
-      "Tooltip": "Uma semente que acelera no ar."
+      "DisplayName": "Skybud",
+      "Tooltip": "Accelerates for the first 20 ticks of flight."
     },
     "Thorn": {
-      "DisplayName": "Ferrão Real",
-      "Tooltip": "Perfura até três inimigos em linha."
+      "DisplayName": "Royal Thorn",
+      "Tooltip": "Pierces up to three targets in a straight line."
     },
     "Lune": {
-      "DisplayName": "Lua Cativa",
-      "Tooltip": "Uma lua que busca inimigos à vista."
+      "DisplayName": "Captive Moon",
+      "Tooltip": "Turns sharply towards a visible enemy."
     },
     "Tide": {
-      "DisplayName": "Maré Astral",
-      "Tooltip": "Cristal guiado que ganha velocidade."
+      "DisplayName": "Astral Tide",
+      "Tooltip": "Accelerates as it turns. Leave room for the crystal to steer."
     },
     "Meridian": {
-      "DisplayName": "Meridiano",
-      "Tooltip": "Atravessa até cinco alvos em linha."
+      "DisplayName": "Meridian",
+      "Tooltip": "Line up as many as five targets."
     },
     "Sun": {
-      "DisplayName": "Sol de Vidro",
-      "Tooltip": "Arco suave que perfura três alvos."
+      "DisplayName": "Glass Sun",
+      "Tooltip": "Arcs gently through up to three enemies."
     },
     "Void": {
-      "DisplayName": "Coroa do Vazio",
-      "Tooltip": "Estrela de alta precisão. Atinge até dois alvos."
+      "DisplayName": "Void Crown",
+      "Tooltip": "Hunts visible targets and pierces two enemies."
+    },
+    "Octave": {
+      "DisplayName": "Octave",
+      "Tooltip": "One bounce. Four targets. Aim for the wall."
+    },
+    "DewLens": {
+      "DisplayName": "Dew Lens",
+      "Tooltip": "Atlas spells cost 12% less when below half mana."
+    },
+    "Pendulum": {
+      "DisplayName": "Meridian Pendulum",
+      "Tooltip": "Spend mana on Atlas spells to build up to three 2% damage marks. Expires after 2.5 s."
     }
   },
   "Projectiles": {
     "SproutStar": {
-      "DisplayName": "Broto Celeste"
+      "DisplayName": "Skybud"
     },
     "ThornStar": {
-      "DisplayName": "Ferrão Real"
+      "DisplayName": "Royal Thorn"
     },
     "LuneStar": {
-      "DisplayName": "Lua Cativa"
+      "DisplayName": "Captive Moon"
     },
     "TideStar": {
-      "DisplayName": "Maré Astral"
+      "DisplayName": "Astral Tide"
     },
     "MeridianStar": {
-      "DisplayName": "Meridiano"
+      "DisplayName": "Meridian"
     },
     "SunStar": {
-      "DisplayName": "Sol de Vidro"
+      "DisplayName": "Glass Sun"
     },
     "VoidStar": {
-      "DisplayName": "Coroa do Vazio"
+      "DisplayName": "Void Crown"
+    },
+    "OctaveStar": {
+      "DisplayName": "Octave"
+    }
+  },
+  "Configs": {
+    "Preferencias": {
+      "DisplayName": "Arcane senses",
+      "Qualidade": {
+        "Label": "Visual preset"
+      },
+      "ReduzirFlashes": {
+        "Label": "Reduce flashes and disable shake"
+      },
+      "Tremor": {
+        "Label": "Brief shake on powerful hits"
+      },
+      "SomDeImpacto": {
+        "Label": "Additional impact sounds"
+      },
+      "Luzes": {
+        "Label": "Light the surroundings"
+      },
+      "EfeitosNasArmasOriginais": {
+        "Label": "Effects on original weapons"
+      }
+    },
+    "Regras": {
+      "DisplayName": "World rules",
+      "AjustarArmasOriginais": {
+        "Label": "Tune the 75 original weapons"
+      }
     }
   }
 }
