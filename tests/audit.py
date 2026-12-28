@@ -31,7 +31,7 @@ if args.original:
         print('OK 57 IDs originais e', sum(n.endswith('.png') for n in names), 'PNGs originais intactos')
 for path in sorted((mod/'Localization').glob('*.hjson')):
     lang = json.loads(path.read_text())
-    assert len(lang['Items']) == 11 and len(lang['Projectiles']) == 8
+    assert len(lang['Items']) == 14 and len(lang['Projectiles']) == 8
     for section in ['Items', 'Projectiles']:
         for item in lang[section]:
             assert ('class ' + item + ' :') in ''.join(cs.values())
@@ -43,6 +43,10 @@ for i in range(6):
     for tag in ['Cast', 'Hit']:
         assert (mod/'Sounds'/(tag + str(i) + '.ogg')).read_bytes().startswith(b'OggS')
 assert (mod/'Art/Glow.png').exists() and (mod/'Halo.png').exists()
+for name,w,h in [('Bud',56,40),('Vine',176,52),('Lune',64,64),('Tide',64,104),
+                 ('Ray',256,36),('Ember',64,46),('Nova',112,112),('Well',112,112),('Prism',84,46)]:
+    data = (mod/'Art'/(name+'.png')).read_bytes()
+    assert struct.unpack('>II',data[16:24]) == (w,8*h), name
 assert not list(mod.rglob('*.dll'))
 print('OK manifesto, arte, áudio e localização de itens')
 if args.split:
@@ -68,8 +72,8 @@ if args.loader:
     count = 0
     for script in cs.values():
         for cls, parent, body in re.findall(r'public (?:sealed|abstract) class (\w+) : (\w+)\s*\{(.*?)(?=\npublic (?:sealed|abstract) class|\Z)', script, re.S):
-            if parent in ('Wand', 'Sigil'):
-                parent = 'ModItem' if parent == 'Wand' else 'ModProjectile'
+            if parent in ('Wand', 'Loom', 'Sigil'):
+                parent = 'ModItem' if parent in ('Wand', 'Loom') else 'ModProjectile'
             if parent == 'ModConfig':
                 assert 'abstract ConfigScope Mode' in (ml/'Config/ModConfig.cs').read_text()
                 continue
@@ -81,9 +85,9 @@ if args.loader:
             for sig in signatures(body, 'override'):
                 assert sig in hooks, (cls, parent, sig)
                 count += 1
-    assert count > 40
+    assert count >= 70
     cond = (t/'Condition.cs').read_text()
-    for c in set(re.findall(r'Condition\.(\w+)', cs['Wands.cs'])):
+    for c in set(re.findall(r'Condition\.(\w+)', cs['Workshop.cs'])):
         assert 'Condition '+c+' =' in cond
     print('OK', count, 'assinaturas de métodos e condições de progressão conferidas no código oficial')
 
