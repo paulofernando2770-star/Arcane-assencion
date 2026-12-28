@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>enable</Nullable>
+    <BunnyReference Condition="'$(BunnyReference)' == ''">$(MSBuildThisFileDirectory)BunnyLoader.dll</BunnyReference>
+  </PropertyGroup>
+  <Target Name="CheckReference" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(BunnyReference)')" Text="Forneça -p:BunnyReference=/caminho/BunnyLoader.dll da instalação de destino." />
+  </Target>
+  <ItemGroup>
+    <Compile Include="mod/*.cs"/>
+    <Reference Include="BunnyLoader" HintPath="$(BunnyReference)" Private="false"/>
+  </ItemGroup>
+</Project>

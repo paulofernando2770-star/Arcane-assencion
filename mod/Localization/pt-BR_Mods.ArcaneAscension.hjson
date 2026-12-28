@@ -2,35 +2,47 @@
   "Items": {
     "Atlas": {
       "DisplayName": "Atlas Arcano",
-      "Tooltip": "Leia as dicas aqui. Use para alternar os efeitos."
+      "Tooltip": "Consulte a próxima etapa. Use para trocar o perfil visual."
     },
     "Sprout": {
       "DisplayName": "Broto Celeste",
-      "Tooltip": "Uma semente que acelera no ar."
+      "Tooltip": "Ganha velocidade nos primeiros 20 instantes do voo."
     },
     "Thorn": {
       "DisplayName": "Ferrão Real",
-      "Tooltip": "Perfura até três inimigos em linha."
+      "Tooltip": "Atravesse até três alvos com um tiro reto."
     },
     "Lune": {
       "DisplayName": "Lua Cativa",
-      "Tooltip": "Uma lua que busca inimigos à vista."
+      "Tooltip": "Curva fechada até uma presa à vista."
     },
     "Tide": {
       "DisplayName": "Maré Astral",
-      "Tooltip": "Cristal guiado que ganha velocidade."
+      "Tooltip": "Acelera em curva. Dê espaço para o cristal virar."
     },
     "Meridian": {
       "DisplayName": "Meridiano",
-      "Tooltip": "Atravessa até cinco alvos em linha."
+      "Tooltip": "Facho reto. Alinhe até cinco alvos."
     },
     "Sun": {
       "DisplayName": "Sol de Vidro",
-      "Tooltip": "Arco suave que perfura três alvos."
+      "Tooltip": "Faz uma curva suave e cruza até três inimigos."
     },
     "Void": {
       "DisplayName": "Coroa do Vazio",
-      "Tooltip": "Estrela de alta precisão. Atinge até dois alvos."
+      "Tooltip": "Persegue alvos à vista e perfura dois inimigos."
+    },
+    "Octave": {
+      "DisplayName": "Oitava",
+      "Tooltip": "Um ricochete. Quatro alvos. A parede é parte da mira."
+    },
+    "DewLens": {
+      "DisplayName": "Lente de Orvalho",
+      "Tooltip": "Reduz em 12% o custo das magias do Atlas abaixo de meia mana."
+    },
+    "Pendulum": {
+      "DisplayName": "Pêndulo do Meridiano",
+      "Tooltip": "Gaste mana com magias do Atlas para ganhar até 3 marcas de 2% de dano. Expiram após 2,5 s."
     }
   },
   "Projectiles": {
@@ -54,6 +66,38 @@
     },
     "VoidStar": {
       "DisplayName": "Coroa do Vazio"
+    },
+    "OctaveStar": {
+      "DisplayName": "Oitava"
+    }
+  },
+  "Configs": {
+    "Preferencias": {
+      "DisplayName": "Sentidos arcanos",
+      "Qualidade": {
+        "Label": "Perfil visual"
+      },
+      "ReduzirFlashes": {
+        "Label": "Reduzir flashes e desligar tremor"
+      },
+      "Tremor": {
+        "Label": "Tremor breve nos impactos fortes"
+      },
+      "SomDeImpacto": {
+        "Label": "Som adicional de impacto"
+      },
+      "Luzes": {
+        "Label": "Iluminar o cenário"
+      },
+      "EfeitosNasArmasOriginais": {
+        "Label": "Efeitos nas armas originais"
+      }
+    },
+    "Regras": {
+      "DisplayName": "Regras do mundo",
+      "AjustarArmasOriginais": {
+        "Label": "Ajustar as 75 armas originais"
+      }
     }
   }
 }
