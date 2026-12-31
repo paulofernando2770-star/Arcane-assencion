@@ -1,0 +1,25 @@
+# Graphify AST
+
+596 nós, 1469 relações.
+
+- `mod/ArcaneAscension.cs` (nós: 25)
+- `mod/Atlas.cs` (nós: 11)
+- `mod/AtlasUI.cs` (nós: 35)
+- `mod/Effects.cs` (nós: 41)
+- `mod/Grimoire.cs` (nós: 42)
+- `mod/Schools.cs` (nós: 15)
+- `mod/SpellArt.cs` (nós: 4)
+- `mod/Spells.cs` (nós: 31)
+- `mod/Wands.cs` (nós: 53)
+- `mod/Workshop.cs` (nós: 11)
+- `tests/Campaign.cs` (nós: 7)
+- `tests/Doubles.cs` (nós: 169)
+- `tests/ItemIDs.cs` (nós: 2)
+- `tests/Preview.cs` (nós: 5)
+- `tests/Rules.cs` (nós: 1)
+- `tests/Screen.cs` (nós: 70)
+- `tests/audit.py` (nós: 4)
+- `tools/art.mjs` (nós: 13)
+- `tools/motion.mjs` (nós: 7)
+- `tools/preview.cjs` (nós: 15)
+- `tools/sounds.py` (nós: 4)

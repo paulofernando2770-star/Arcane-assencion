@@ -6,3 +6,9 @@ obj/
 *.user
 __pycache__/
 .vs/
+
+# Graphify local cache and temporary output
+/graphify-out/*
+!/graphify-out/INDEX.md
+!/graphify-out/graph.json
+/.agent-tools/__pycache__/
